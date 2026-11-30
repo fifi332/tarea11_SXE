@@ -10,11 +10,10 @@ Entre los principales módulos que quedan instalados:
 * `mail` (Conversaciones)
 * `analytic` (Contabilidad analítica)
 * `account_payment` (Pago - Cuenta)
-* `account_edi_ubl_cii` (Importar o exportar facturas electrónicas con UBL/CII)
-* `account_peppol` y `account_peppol_response` (Peppol)
-* `account_qr_code_sepa` (Código QR de cuenta SEPA)
+* `account_edi_ubl_cii` (Importar o exportar facturas)
 * `account_add_gln` y `account_edi_proxy_client`
-* Módulos técnicos de autenticación, portal y base (`auth_signup`, `auth_passkey`, `portal`, `web`, `base`, etc.)
+* Módulos técnicos de autenticación, portal y base
+
 ![3.1.png](capturas/3.1.png)
 
 Despues se instalaron **Contactos**, **Ventas**, **Compra** e **Inventario**, completando las 5 aplicaciones principales:
@@ -199,5 +198,4 @@ Antes de iniciar cualquier movimiento de cobros o pagos, se generó una copia de
 ## 10. Declaración de uso de IA
 
 * **Herramienta utilizada:** Gemini.
-* **Finalidad:** Resolución de dudas sobre la localización española en Odoo 19 (configuración de recargo de equivalencia, retenciones de IRPF en compras y creación de productos tipo combinación), verificación de los totales contables de octubre y estructuración de este `README.md`.
-* **Revisión y modificaciones realizadas:** Todos los importes, cuentas contables del PGC, configuraciones de módulos y capturas de pantalla fueron ejecutados y verificados directamente sobre la instancia local de Odoo 19 (`real`), ajustando los nombres de archivos y detalles de configuración a los datos reales de la práctica.
+* **Finalidad:** Resolución de dudas en Odoo 19 (configuración de recargo de equivalencia, retenciones de IRPF en compras y creación de productos tipo combinación) y estructuración de este `README.md`.
