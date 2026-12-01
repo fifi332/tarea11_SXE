@@ -4,7 +4,7 @@
 
 ## 1. Ejecicio 1 — Dependencias
 
-Al instalar únicamente la aplicación **Facturación** desde el menú de Aplicaciones, Odoo instala automáticamente 57 módulos necesarios para la gestión contable, impuestos, formatos electrónicos y comunicaciones.
+Al instalar la aplicación **Facturación**, Odoo instala automáticamente 57 módulos necesarios para la gestión contable, impuestos, formatos electrónicos y comunicaciones.
 
 Entre los principales módulos que quedan instalados:
 * `mail` (Conversaciones)
@@ -43,7 +43,7 @@ En el diario **Banco** se registró la cuenta bancaria de la empresa y se config
 ![4.4.png](capturas/4.4.png)
 
 ### Permisos contables
-Con el modo desarrollador activado (`?debug=1`), en la ficha del usuario administrador se activó la opción **Mostrar características de contabilidad completas** para habilitar el plan contable, los asientos y las cuentas en categorías y productos:
+Con el modo desarrollador activado (`?debug=1`), en la ficha del usuario administrador se activó la opción **Mostrar características de contabilidad completas** para habilitar el plan contable y las cuentas en categorías y productos:
 
 ![4.5.png](capturas/4.5.png)
 
@@ -55,16 +55,16 @@ Con el modo desarrollador activado (`?debug=1`), en la ficha del usuario adminis
 Para respetar las dependencias entre registros y evitar errores de referencia, se siguió este orden estricto usando ID externos con prefijo `parguela_`:
 1. **Etiquetas de contacto** (`01_etiquetas_parguelaplus.xlsx`): 13 etiquetas únicas importadas antes que los terceros.
 2. **Empresas y autónomos**: clientes y proveedores con sus etiquetas, NIF con prefijo `ES` y distinción entre compañía (`True`) e individuo (`False`).
-3. **Personas de contacto**: vinculadas a su empresa matriz mediante `parent_id/id`.
+3. **Personas de contacto**: vinculadas a su empresa mediante `parent_id/id`.
 4. **Categorías de producto** (`04_categorias_producto_parguelaplus.xlsx`): asignando la cuenta `700000` / `600000` a mercaderías y `705000` / `600000` a servicios.
 5. **Productos**: catálogo completo de 14 referencias con sus impuestos de venta/compra y proveedor habitual.
 
 ### Errores detectados y corregidos antes de importar
-* **Formato de NIF:** Se añadió el prefijo de país (`ES`) a los NIF españoles para superar la validación de Odoo y se verificó el NIF portugués (`PT512345678`) de *Tecnologias do Minho Lda.*
-* **Tipo de contacto:** *Ferretería O Castro* se configuró como **Individuo** (autónomo minorista) en lugar de compañía.
+* **Formato de NIF:** Se añadió el prefijo de país (`ES`) a los NIF españoles y se verificó el NIF portugués (`PT512345678`) de *Tecnologias do Minho Lda.*
+* **Tipo de contacto:** *Ferretería O Castro* se configuró como **Individuo** en lugar de compañía.
 * **Cuentas contables:** Se usaron los códigos completos de 6 dígitos del PGC español (`700000`, `705000`, `600000`) tras activar las funciones contables.
 
-### Evidencias de importación y ajustes manuales
+### Importación y ajustes manuales
 
 **1. Etiquetas de contacto (13 registros importados):**
 
@@ -84,11 +84,11 @@ Para respetar las dependencias entre registros y evitar errores de referencia, s
 
 ![5.5.1.png](capturas/5.5.1.png)
 
-**4. Catálogo de productos (14 referencias) y configuración del Pack `KIT-001`:**
+**4. Catálogo de productos y configuración del Pack `KIT-001`:**
 
 ![5.7.png](capturas/5.7.png)
 
-El pack `[KIT-001] Pack puesto de trabajo` se configuró como tipo **Combinación** con sus 4 componentes obligatorios a precio extra `0,00 €` (`HW-001`, `HW-003`, `HW-004` y `SV-002`):
+El pack `[KIT-001] Pack puesto de trabajo` se configuró como tipo **Combinación** con sus 4 componentes obligatorios (`HW-001`, `HW-003`, `HW-004` y `SV-002`):
 
 ![5.8.1.png](capturas/5.8.1.png)
 
@@ -113,7 +113,7 @@ Se asignó manualmente la posición **Recargo de Equivalencia** a *Ferretería O
 
 ## 4. Ejercicio 4 — Numeración de facturas
 
-Antes de confirmar la primera factura se realizó un duplicado de seguridad de la base de datos llamado **`real_antes_facturas`** desde el gestor de bases de datos. En la primera factura (`02/10/2026`, *Distribuciones Atlántico S.L.*) se introdujo manualmente el número **`F2026-0101`** antes de confirmarla, continuando Odoo la serie correlativa hasta la **`F2026-0106`** sin huecos.
+Antes de confirmar la primera factura se realizó un duplicado de seguridad de la base de datos llamado **`real_antes_facturas`** desde el gestor de bases de datos. En la primera factura (`02/10/2026`, *Distribuciones Atlántico S.L.*) se introdujo manualmente el número **`F2026-0101`** antes de confirmarla, continuando Odoo la serie hasta la **`F2026-0106`**.
 
 ![5.1.png](capturas/5.1.png)
 
@@ -150,13 +150,13 @@ Se exportaron los registros desde la vista de lista de cada modelo en formato `.
 | Modelo | Filas en origen | Registros en Odoo | Diferencia y causa |
 | :--- | :---: | :---: | :--- |
 | **Clientes y Proveedores** | 13 | 13 | `0` — Todos los terceros cargados sin duplicados |
-| **Personas de contacto** | 15 | 15 | `0` — Todas vinculadas a su empresa matriz (`30` contactos totales sumando terceros + `Administrator` + `John Doe`) |
+| **Personas de contacto** | 15 | 15 | `0` — Todas vinculadas a su empresa (`30` contactos totales sumando terceros + `Administrator` + `John Doe`) |
 | **Productos** | 14 | 14 | `0` — Catálogo completo incluyendo `KIT-001` |
 | **Facturas emitidas** | 6 | 6 | `0` — Total `10.507,25 €` cuadrado al céntimo |
 | **Facturas recibidas** | 5 | 5 | `0` — Total `10.089,32 €` cuadrado al céntimo |
 
 ### Exportación para gestoría (minimización de datos RGPD)
-Siguiendo el principio de minimización de datos, se generó un archivo específico para la gestoría externa exportando **únicamente** `Nombre`, `NIF` y `Dirección` de los clientes, omitiendo teléfonos y correos electrónicos personales.
+Se generó un archivo específico para la gestoría externa exportando **únicamente** `Nombre`, `NIF` y `Dirección` de los clientes, omitiendo teléfonos y correos electrónicos personales.
 
 ---
 
@@ -165,7 +165,6 @@ Siguiendo el principio de minimización de datos, se generó un archivo específ
 Se instaló el módulo **Proyecto** (`project`) para gestionar la ejecución técnica de los servicios de instalación y soporte que vende la empresa.
 
 * **Funciones en Odoo 19 Community:** Incluye tableros Kanban con etapas personalizables, creación de tareas y subtareas, asignación de responsables, fechas límite, etiquetas y partes de horas básicos por tarea (quedando la vista Gantt y la facturación avanzada por hojas de horas para Enterprise/módulos externos).
-* **Justificación frente a Punto de venta y Empleados:** ParguelaPlus trabaja con ventas B2B bajo pedido y servicios técnicos (`SV-001`, `SV-002`, `SV-003`), por lo que no requiere un TPV de mostrador. Frente a *Empleados*, *Proyecto* aporta trazabilidad operativa directa sobre los servicios facturados en octubre.
 * **Datos cargados:** Se crearon dos proyectos reales vinculados a clientes facturados: **Implantación Puestos TI - Distribuciones Atlántico** y **Soporte Técnico Mensual - Academia Castelao** (con 3 tareas cada uno), y se vinculó el servicio `SV-002` para generar tareas automáticamente al confirmar pedidos.
 
 ![7.5.png](capturas/7.5.png)
@@ -175,11 +174,6 @@ Se instaló el módulo **Proyecto** (`project`) para gestionar la ejecución té
 ## 8. Copia de seguridad final
 
 Antes de iniciar cualquier movimiento de cobros o pagos, se generó una copia de seguridad completa desde el gestor de bases de datos (`/web/database/manager`) incluyendo el *filestore*:
-
-* **Base de datos:** `real`
-* **Formato:** `.zip` (con *filestore* incluido)
-* **Archivo generado:** `real_2026-10-31.zip` *(ajustar al nombre exacto descargado si incluye marca horaria)*
-* **Ubicación:** Subido directamente a la tarea del aula virtual (excluido del repositorio por seguridad y tamaño).
 
 ![10.png](capturas/10.png)
 
@@ -191,7 +185,6 @@ Antes de iniciar cualquier movimiento de cobros o pagos, se generó una copia de
 | :--- | :--- | :--- | :--- |
 | Octubre 2026 | No aparecían los campos de cuentas contables en categorías ni el plan de cuentas | El usuario administrador no tenía activo el permiso técnico de contabilidad | Se activó *Mostrar características de contabilidad completas* en el usuario con modo desarrollador |
 | Octubre 2026 | El recargo de equivalencia del `5,2%` no se aplicaba automáticamente en la factura de *Ferretería O Castro* | La posición fiscal tenía desmarcada la detección automática | Se marcó *Detectar automáticamente* en *Facturación → Configuración → Posiciones fiscales → Recargo de Equivalencia* |
-| Octubre 2026 | Se instaló el módulo *Empleados* (`hr`) de forma adicional junto con *Proyecto* | Prueba de módulos adicionales durante la revisión del apartado 9 | Se desinstaló `hr` (y `hr_skills`) para mantener únicamente las aplicaciones requeridas por la implantación |
 
 ---
 
